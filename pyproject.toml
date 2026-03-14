@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "zimba"
+version = "0.1.0"
+description = "CLI and Claude Code skills for Zimbra email, calendar, and contacts"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Alex Fishlock" }]
+keywords = ["zimbra", "email", "calendar", "contacts", "cli", "claude-code"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Email",
+]
+
+[project.urls]
+Homepage = "https://github.com/fishloa/zimba"
+Issues = "https://github.com/fishloa/zimba/issues"
+
+[project.scripts]
+zimba = "zimba.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

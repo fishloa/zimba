@@ -1,9 +1,7 @@
 """Zimbra email operations."""
 
-import json
 import os
 import re
-import sys
 
 from .api import soap, upload_attachment, download_attachment, get_username
 

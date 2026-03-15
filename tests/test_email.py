@@ -1,9 +1,7 @@
 """Tests for zimba email module."""
 
-import json
 from unittest import mock
 
-import pytest
 
 from zimba.email import _walk_parts, search, read
 

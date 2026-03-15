@@ -1,7 +1,5 @@
 """Zimbra calendar operations."""
 
-import time
-
 from .api import soap
 
 MAIL_NS = "urn:zimbraMail"
@@ -16,7 +14,6 @@ def events(start=None, end=None, folder_id="10", limit=50):
         folder_id: Calendar folder ID (default "10" = Calendar).
         limit: Max events to return.
     """
-    now = time.time()
     if start is None:
         # Start of today
         import datetime
@@ -168,7 +165,7 @@ def update_event(event_id, inv_id="0", subject=None, start=None, end=None,
         "mp": {"ct": "text/plain", "content": {"_content": desc or ""}},
     }
 
-    result = soap(MAIL_NS, "ModifyAppointmentRequest", {
+    soap(MAIL_NS, "ModifyAppointmentRequest", {
         "id": str(event_id),
         "comp": "0",
         "m": msg,

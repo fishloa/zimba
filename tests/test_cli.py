@@ -1,7 +1,6 @@
 """Tests for zimba CLI."""
 
 import json
-import sys
 from unittest import mock
 
 import pytest

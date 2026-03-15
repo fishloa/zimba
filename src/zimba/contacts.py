@@ -84,7 +84,7 @@ def update(contact_id, **fields):
     if not attrs:
         raise ValueError("No fields to update")
 
-    result = soap(MAIL_NS, "ModifyContactRequest", {
+    soap(MAIL_NS, "ModifyContactRequest", {
         "cn": {"id": str(contact_id), "a": attrs},
     })
     return {"success": True, "id": contact_id}

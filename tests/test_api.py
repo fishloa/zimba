@@ -2,7 +2,6 @@
 
 import json
 import os
-import tempfile
 import time
 from unittest import mock
 
@@ -75,7 +74,7 @@ class TestSoapRequest:
             mock_resp.__exit__ = mock.Mock(return_value=False)
             mock_urlopen.return_value = mock_resp
 
-            result = _soap_request(
+            _soap_request(
                 "https://mail.example.com/service/soap",
                 "urn:zimbraAccount",
                 "AuthRequest",
